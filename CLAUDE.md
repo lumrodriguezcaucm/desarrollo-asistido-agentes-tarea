@@ -26,7 +26,7 @@ Los cambios se especifican antes en `openspec/` (flujo `/opsx:propose`, `/opsx:a
 
 ## Estado conocido
 
-`daily_sales` hoy NO cumple su contrato (moneda sin convertir, fecha UTC en vez de `Europe/Madrid`, país vacío en vez de `UNKNOWN`, entre otros; `top_customers` también suma sin convertir moneda; ver `docs/analysis.md`). Los tests actuales pasan igualmente: no son prueba de que el contrato se cumpla.
+`daily_sales` hoy NO cumple su contrato (moneda sin convertir, fecha UTC en vez de `Europe/Madrid`, país vacío en vez de `UNKNOWN`, `gross_amount` sin dos decimales fijos, entre otros; `top_customers` también suma sin convertir moneda; ver `docs/analysis.md`). Los tests actuales pasan igualmente: no son prueba de que el contrato se cumpla.
 
 ## Terminado significa
 

@@ -19,6 +19,7 @@ Dos ejecuciones dan los mismos ficheros: `uv run python -B -m kivora --out <scra
 | --- | --- | --- |
 | L.31-32: importe en EUR con `fx_rates` | `sql/daily_sales.sql:10` suma `total_amount` sin convertir. `grep rate_to_eur sql/` no encuentra nada: `ref_fx_rates` no se usa | Falla (observado) |
 | L.15: día en `Europe/Madrid` | `sql/staging.sql:14` usa `substr(created_at,1,10)`, es decir, UTC. `grep -rn "ZoneInfo\|Madrid" kivora sql` no encuentra nada | Falla (observado) |
+| L.18: `gross_amount` "con dos decimales" | `sql/daily_sales.sql:10` redondea con `ROUND(…, 2)` y `kivora/pipeline.py:21-23` exporta con `csv.writer`, que escribe el número real sin fijar decimales: un importe redondo sale con uno solo | Falla (observado) |
 | L.16: país vacío → `UNKNOWN` | `sql/daily_sales.sql:8` usa `c.country` tal cual. En la salida, las líneas 2, 8 y 13 tienen país vacío | Falla (observado) |
 | L.22: última versión del pedido | `sql/staging.sql:6` usa `SELECT DISTINCT`: solo quita duplicados exactos y no elige por `updated_at` | Falla (reproducido, caso A1) |
 | L.27: cada venta una sola vez | `sql/daily_sales.sql:9,12-14`: `COUNT(*)` tras unir con pagos. Un pedido con dos pagos `captured` contaría dos veces | Falla (reproducido, caso A2) |
@@ -37,6 +38,7 @@ Efecto con los datos actuales (consulta de solo lectura sobre `warehouse.db`):
   `ventas validas unicas por moneda: [('EUR', 52), ('GBP', 8), ('USD', 7)]`
 - **4 pedidos caen en el día equivocado**: K-10053, K-10054, K-10055 y K-10056 (22:10 a 23:35 UTC) son el día siguiente en Madrid.
 - 3 filas de `daily_sales` con país vacío (5 ventas): clientes C007 y C019.
+- **1 de las 16 filas no tiene dos decimales**: `2026-09-01,PT,1,201.0` (venta K-10013, 201,00 EUR, cliente C030). Comando: `uv run python -B -m kivora --out <scratch>/out4` y comprobar cada `gross_amount` con la expresión `\d+\.\d{2}` → `filas 16 sin dos decimales 1`. Las otras 15 cumplen por casualidad (p. ej. `1675.06`); cualquier importe que acabe en cero (150,50 saldría `150.5`) incumpliría igual.
 - Los defectos latentes no se manifiestan con estos datos: 70 filas en `raw_orders` y 68 `order_id`, y las 2 sobrantes son duplicados exactos; no hay pedidos con dos pagos `captured`. Sí se reproducen con datos temporales (sección siguiente). Las entregas 1 y 2 pueden destaparlos.
 
 ### Efecto de la moneda en `top_customers`
