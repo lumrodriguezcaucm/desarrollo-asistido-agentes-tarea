@@ -29,12 +29,12 @@ Nada. Sin cambios sin commit al cerrar la sesión.
 
 ## Pendiente o bloqueado
 
-- Entrega: el enunciado habla de subir `main` y aquí solo hay `dev` y `master`; sin decidir cuál es la rama de entrega.
-- `dev` y el tag `phase-1` están subidos a `origin`; `origin/master` sigue en `375fcfd`. Pull request `dev` → `master` en curso (ver «Siguiente paso»).
+- Entrega: el enunciado habla de `main`. Se asume `master` como rama de entrega mientras el docente no diga otra cosa (correo pendiente de respuesta).
+- `dev` y el tag `phase-1` están en `origin`. PR #1 (`dev` → `master`) fusionado en `74dbed7`.
 - `710b4e1` y `d047c5c` no llevan `Co-Authored-By`; no se puede reescribir la historia.
 - `top_customers` no tiene contrato propio; su criterio de moneda es una suposición.
 - Si cambia el código en fases posteriores: la spec, `analysis.md` y el aviso de `CLAUDE.md` describen defectos de hoy y habrá que actualizarlos.
 
 ## Siguiente paso
 
-Cerrar el pull request `dev` → `master` de la fase 1 (la rama de entrega sigue sin decidir). Después, ejecutar `uv run python tasks.py deliver 1` y hacer un commit solo con lo recibido (checklist 2.1).
+Ejecutar `uv run python tasks.py deliver 1` y hacer un commit solo con lo recibido (checklist 2.1).
