@@ -5,24 +5,34 @@ context: |
   All artifacts must be written in es.
   Keep OpenSpec structural headings and SHALL/MUST keywords in English.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Proyecto: Kivora, pipeline diario de ventas de una tienda online. Transforma las
+  carpetas de data/inbox/ (orders, customers y payments en CSV, una carpeta por día)
+  en tablas de negocio en output/: daily_sales.csv y top_customers.csv.
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+  Stack: Python 3.12 (solo biblioteca estándar) con SQLite. La carga está en kivora/,
+  las transformaciones en sql/ (staging.sql, daily_sales.sql, top_customers.sql) y
+  los tests en tests/ con pytest. El entorno se gestiona con uv: todo se lanza con
+  `uv run`. Contrato de salida: docs/data-contracts/daily_sales.md. Formato de las
+  fuentes: docs/sources.md. Estado verificado del código: docs/analysis.md.
+
+  Interfaz que no cambia: `python -m kivora --inbox data/inbox --reference data/reference --out output`.
+  Las tres opciones y sus valores por defecto son la interfaz con el equipo de
+  Plataforma: no se renombran ni se eliminan.
+
+  Datos que no se modifican: data/inbox/ y deliveries/ no se tocan nunca. Los
+  problemas del origen se resuelven en el pipeline, no editando los datos.
+
+  Evaluación: el pipeline se evaluará con datos desconocidos (otros valores, otras
+  fechas, otras monedas, otros clientes). Nada puede depender de los datos de
+  ejemplo: ni identificadores, ni fechas, ni importes escritos a mano en el código.
+
+  Convenciones de los datos: marcas de tiempo en UTC; los importes vienen en la
+  moneda del pedido (no siempre euros); la conversión usa data/reference/fx_rates.csv.
+
+rules:
+  specs:
+    - Cada escenario usa cifras reales de data/inbox/ (identificadores de pedido, importes, fechas, recuentos). Si el caso no existe en data/inbox/, se construye con datos temporales fuera del repositorio y el escenario lo indica.
+    - Cada capacidad nueva incluye un ## Purpose real, escrito con contenido (qué hace la capacidad y para quién), nunca vacío ni con texto de relleno como TBD. Si falta, la validación estricta falla después de archivar.
+    - Cada requisito dice SHALL o MUST y, si describe un defecto conocido, indica qué punto del contrato incumple.
+  tasks:
+    - Cada tarea dice cómo se verifica, con el comando exacto (con `uv run`) y el resultado esperado.
