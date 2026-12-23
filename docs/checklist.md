@@ -14,15 +14,15 @@ Marca un punto solo cuando exista evidencia y anótala al lado.
 - [ ] R8. Sin secretos en el repositorio
 
 ## Fase 1. Entender antes de tocar (KIV-100)
-- [ ] 1.1 Repositorio analizado en modo plan
-- [ ] 1.2 `docs/analysis.md`: cada afirmación con archivo y línea, o comando y resultado
-- [ ] 1.3 El análisis responde a las cuatro preguntas del ticket
-- [ ] 1.4 `CLAUDE.md` corto y verificado: qué es, cómo se ejecuta y prueba, qué no se toca, cuándo algo está terminado
-- [ ] 1.5 Sección Respuesta de `docs/tickets/KIV-100.md`
-- [ ] 1.6 `openspec init` ejecutado y `openspec/config.yaml` completado con el contexto del proyecto
-- [ ] 1.7 `openspec/specs/daily-sales/spec.md`: cómo funciona hoy `daily_sales`, defectos incluidos
-- [ ] 1.8 `openspec validate --all --strict` pasa
-- [ ] 1.9 Sin cambios en `kivora/`, `sql/` ni `tests/`
+- [x] 1.1 Repositorio analizado en modo plan — sesión en modo plan hasta aprobar el plan; el plan está fuera del repo (`~/.claude/plans/`), sin rastro en el historial
+- [x] 1.2 `docs/analysis.md`: cada afirmación con archivo y línea, o comando y resultado — 27 citas `archivo:línea` comprobadas con un script, todas válidas; comandos `uv run` con resultado
+- [x] 1.3 El análisis responde a las cuatro preguntas del ticket — secciones 1 a 4 de `docs/analysis.md`
+- [x] 1.4 `CLAUDE.md` corto y verificado: qué es, cómo se ejecuta y prueba, qué no se toca, cuándo algo está terminado — 33 líneas; se ejecutaron `tasks.py test` y `check` y `python -m kivora` con `uv run`
+- [x] 1.5 Sección Respuesta de `docs/tickets/KIV-100.md` — `docs/tickets/KIV-100.md:37` en adelante
+- [x] 1.6 `openspec init` ejecutado y `openspec/config.yaml` completado con el contexto del proyecto — commit `710b4e1` (init) y `dd35657` (config)
+- [x] 1.7 `openspec/specs/daily-sales/spec.md`: cómo funciona hoy `daily_sales`, defectos incluidos — commit `dd35657`, 11 requisitos
+- [x] 1.8 `openspec validate --all --strict` pasa — `✓ spec/daily-sales`, 1 passed, 0 failed, salida 0
+- [x] 1.9 Sin cambios en `kivora/`, `sql/` ni `tests/` — `git diff --stat 375fcfd HEAD -- kivora sql tests` vacío
 - [ ] 1.10 Tag `phase-1`
 
 ## Fase 2. Especificar y planificar (KIV-101)
