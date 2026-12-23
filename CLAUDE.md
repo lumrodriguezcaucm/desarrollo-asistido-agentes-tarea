@@ -2,6 +2,10 @@
 
 Pipeline diario de ventas de una tienda online: transforma las carpetas de `data/inbox/` en `output/daily_sales.csv` y `output/top_customers.csv` (Python 3.12, solo biblioteca estándar + SQLite). Contexto: `README.md`, `docs/sources.md`, `docs/data-contracts/daily_sales.md`, `docs/analysis.md`.
 
+## Sesiones
+
+Al empezar una sesión, lee docs/progress.md. Al terminar, actualízalo.
+
 ## Comandos
 
 - Entorno: `uv sync` una vez; después todo se lanza con `uv run`.
