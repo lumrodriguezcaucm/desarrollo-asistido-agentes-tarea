@@ -11,3 +11,6 @@ output/
 # secretos y configuración personal
 .env
 .claude/settings.local.json
+
+# estado generado para el supervisor
+.supervisor/
